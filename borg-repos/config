@@ -1,0 +1,16 @@
+[repository]
+version = 1
+segments_per_dir = 1000
+max_segment_size = 524288000
+append_only = 0
+storage_quota = 0
+additional_free_space = 0
+id = dc83df7ff9ceab8f0d1d2d55a20a474cb731f464fd0068655891174dccfe94d8
+key = hqlhbGdvcml0aG2mc2hhMjU2pGRhdGHaAN4GtuqQ9MEFMjywX0HzzfEW37G/o6BvnvAcOq
+	M4dyIg8xKHnOAn8ZwwPzKcTYAo/ZDk9Ym1yemNYRzvdmk/NaZvdIXttRSIFizRuz1x5twS
+	riSTa5fBow4CrmVoNDpyj5ad01SblH+oTIxuqWmtU6k/qQJyf7euRuCAaau8yFaWy8WTm4
+	5ZQMgHR+ns6ZszqbeL830OddBuf3C7cv1HDu2BF+xQFv7VlKhG/fFIbxYC96tK8Uthfyh1
+	WUpLcn/oxOOEiE6jiRiyUd1qqAao0LUtVAlnDOq1ikBbR6Av7XOkaGFzaNoAILMslaSboh
+	4aiBY+zpSMeyXd4LSCqvVZhggucyCw99W5qml0ZXJhdGlvbnPOAAGGoKRzYWx02gAgFGgE
+	Ff6GvBXiYmO+5hFPZaiLvqB72Ragwp2hCSSNAqCndmVyc2lvbgE=
+
