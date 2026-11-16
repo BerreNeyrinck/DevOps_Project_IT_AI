@@ -1,0 +1,6 @@
+2 implementaties 
+
+
+self-hosting via tailscale
+
+reverse proxy
