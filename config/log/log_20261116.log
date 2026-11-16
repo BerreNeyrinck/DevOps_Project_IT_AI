@@ -633,3 +633,306 @@ PRAGMA temp_store=2;
 [2026-11-16 12:16:39.959 +00:00] [INF] [9] Emby.Server.Implementations.ApplicationHost: Core startup complete
 [2026-11-16 12:16:39.960 +00:00] [INF] [9] Main: Startup complete 0:00:12.2280985
 [2026-11-16 12:16:40.152 +00:00] [INF] [10] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Clean Transcode Directory" Completed after 0 minute(s) and 0 seconds
+[2026-11-16 12:16:40.996 +00:00] [INF] [10] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Update Plugins" Completed after 0 minute(s) and 0 seconds
+[2026-11-16 12:19:22.942 +00:00] [INF] [3] Emby.Server.Implementations.Session.SessionManager: Sending shutdown notifications
+[2026-11-16 12:19:22.953 +00:00] [INF] [3] Emby.Server.Implementations.IO.LibraryMonitor: Stopping directory watching for path "/media/movies"
+[2026-11-16 12:19:22.986 +00:00] [INF] [26] Main: Preparing the database for shutdown...
+[2026-11-16 12:19:23.176 +00:00] [INF] [26] Emby.Server.Implementations.ApplicationHost: Disposing "CoreAppHost"
+[2026-11-16 12:19:23.176 +00:00] [INF] [26] Emby.Server.Implementations.ApplicationHost: Disposing "Plugin"
+[2026-11-16 12:22:57.185 +00:00] [INF] [1] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:22:57.932 +00:00] [INF] [10] Jellyfin.Server.ServerSetupApp.SetupServer: Kestrel is listening on "0.0.0.0"
+[2026-11-16 12:22:58.008 +00:00] [INF] [10] Main: Jellyfin version: "12.4.0"
+[2026-11-16 12:22:58.019 +00:00] [INF] [10] Main: Environment Variables: ["[JELLYFIN_CONFIG_DIR, /config/config]", "[JELLYFIN_WEB_DIR, /jellyfin/jellyfin-web]", "[JELLYFIN_DATA_DIR, /config]", "[JELLYFIN_FFMPEG, /usr/lib/jellyfin-ffmpeg/ffmpeg]", "[JELLYFIN_LOG_DIR, /config/log]", "[JELLYFIN_CACHE_DIR, /cache]"]
+[2026-11-16 12:22:58.024 +00:00] [INF] [10] Main: Arguments: ["/jellyfin/jellyfin.dll"]
+[2026-11-16 12:22:58.026 +00:00] [INF] [10] Main: Operating system: "Debian GNU/Linux 13 (trixie)"
+[2026-11-16 12:22:58.026 +00:00] [INF] [10] Main: Architecture: X64
+[2026-11-16 12:22:58.028 +00:00] [INF] [10] Main: 64-Bit Process: True
+[2026-11-16 12:22:58.028 +00:00] [INF] [10] Main: User Interactive: True
+[2026-11-16 12:22:58.028 +00:00] [INF] [10] Main: Processor count: 16
+[2026-11-16 12:22:58.028 +00:00] [INF] [10] Main: Program data path: "/config"
+[2026-11-16 12:22:58.029 +00:00] [INF] [10] Main: Log directory path: "/config/log"
+[2026-11-16 12:22:58.029 +00:00] [INF] [10] Main: Config directory path: "/config/config"
+[2026-11-16 12:22:58.029 +00:00] [INF] [10] Main: Cache path: "/cache"
+[2026-11-16 12:22:58.030 +00:00] [INF] [10] Main: Temp directory path: "/tmp/jellyfin"
+[2026-11-16 12:22:58.030 +00:00] [INF] [10] Main: Web resources path: "/jellyfin/jellyfin-web"
+[2026-11-16 12:22:58.030 +00:00] [INF] [10] Main: Application directory: "/jellyfin/"
+[2026-11-16 12:22:58.058 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/config/data"` (Network) successfully checked with "80.6GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:22:58.060 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/cache"` (Fixed) successfully checked with "892.3GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:22:58.064 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/config"` (Network) successfully checked with "80.6GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:22:58.082 +00:00] [INF] [10] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:22:58.273 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-11-16 12:22:58.290 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-11-16 12:22:58.293 +00:00] [INF] [10] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-11-16 12:22:58.390 +00:00] [INF] [10] Jellyfin.Server.Migrations.JellyfinMigrationService: Initialise Migration service.
+[2026-11-16 12:23:00.125 +00:00] [WRN] [7] Microsoft.Extensions.Diagnostics.HealthChecks.DefaultHealthCheckService: Health check "StartupCheck" with status Degraded completed after 2.0774ms with message '"Server is still starting up."'
+[2026-11-16 12:23:00.698 +00:00] [INF] [10] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:23:00.788 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: Loading assemblies
+[2026-11-16 12:23:00.909 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Defined LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-11-16 12:23:00.910 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Defined LAN exclusions: []
+[2026-11-16 12:23:00.919 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Used LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-11-16 12:23:00.922 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Filtered interface addresses: ["127.0.0.1", "172.24.0.4"]
+[2026-11-16 12:23:00.923 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Bind Addresses ["0.0.0.0"]
+[2026-11-16 12:23:00.924 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Remote IP filter is "Allowlist"
+[2026-11-16 12:23:00.925 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Filtered subnets: []
+[2026-11-16 12:23:02.128 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-11-16 12:23:02.129 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-11-16 12:23:02.131 +00:00] [INF] [10] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-11-16 12:23:02.255 +00:00] [INF] [10] Main: Prepare system for possible migrations
+[2026-11-16 12:23:02.814 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "TMDb" "12.4.0.0"
+[2026-11-16 12:23:02.816 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "Studio Images" "12.4.0.0"
+[2026-11-16 12:23:02.819 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "OMDb" "12.4.0.0"
+[2026-11-16 12:23:02.877 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "MusicBrainz" "12.4.0.0"
+[2026-11-16 12:23:02.883 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "ListenBrainz Similarity Provider" "12.4.0.0"
+[2026-11-16 12:23:02.886 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "AudioDB" "12.4.0.0"
+[2026-11-16 12:23:03.081 +00:00] [INF] [10] Emby.Server.Implementations.Library.Search.SearchManager: Registered 0 external search providers: "". Fallback providers: "Database (priority 100)"
+[2026-11-16 12:23:03.887 +00:00] [INF] [7] Main: Kestrel is listening on "0.0.0.0"
+[2026-11-16 12:23:05.972 +00:00] [INF] [7] Emby.Server.Implementations.ApplicationHost: Running startup tasks
+[2026-11-16 12:23:05.988 +00:00] [INF] [10] Emby.Server.Implementations.IO.LibraryMonitor: Watching directory "/media/movies"
+[2026-11-16 12:23:06.014 +00:00] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Generate Trickplay Images" set to fire at 2026-11-17 03:00:00.000 +00:00, which is 14:36:53.9860007 from now.
+[2026-11-16 12:23:06.050 +00:00] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Extract Chapter Images" set to fire at 2026-11-17 02:00:00.000 +00:00, which is 13:36:53.9495101 from now.
+[2026-11-16 12:23:06.562 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Found ffmpeg version "8.1.3"
+[2026-11-16 12:23:06.660 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "decoders": ["libdav1d", "av1", "av1_cuvid", "av1_qsv", "h264", "h264_qsv", "h264_cuvid", "hevc", "hevc_qsv", "hevc_cuvid", "mpeg2video", "mpeg2_qsv", "mpeg2_cuvid", "mpeg4", "mpeg4_cuvid", "msmpeg4", "vc1_qsv", "vc1_cuvid", "vp8", "libvpx", "vp8_cuvid", "vp8_qsv", "vp9", "libvpx-vp9", "vp9_cuvid", "vp9_qsv", "aac", "ac3", "ac4", "dca", "flac", "mp3", "truehd"]
+[2026-11-16 12:23:06.711 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "encoders": ["libsvtav1", "av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi", "libx264", "h264_amf", "h264_nvenc", "h264_qsv", "h264_v4l2m2m", "h264_vaapi", "libx265", "hevc_amf", "hevc_nvenc", "hevc_qsv", "hevc_vaapi", "mjpeg_qsv", "mjpeg_vaapi", "aac", "libfdk_aac", "ac3", "alac", "dca", "flac", "libmp3lame", "libopus", "truehd", "libvorbis", "srt"]
+[2026-11-16 12:23:06.783 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available filters: ["bwdif_cuda", "bwdif_opencl", "deinterlace_qsv", "deinterlace_vaapi", "flip_vulkan", "hwupload_cuda", "hwupload_vaapi", "libplacebo", "overlay_opencl", "overlay_qsv", "overlay_vaapi", "overlay_vulkan", "overlay_cuda", "procamp_vaapi", "scale_cuda", "scale_opencl", "scale_qsv", "scale_vaapi", "scale_vulkan", "tonemapx", "tonemap_cuda", "tonemap_opencl", "tonemap_vaapi", "transpose_cuda", "transpose_opencl", "transpose_vaapi", "transpose_vulkan", "vpp_qsv", "yadif_cuda", "yadif_opencl", "zscale", "alphasrc"]
+[2026-11-16 12:23:07.382 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available hwaccel types: ["cuda", "vaapi", "qsv", "drm", "opencl", "vulkan", "amf"]
+[2026-11-16 12:23:09.137 +00:00] [INF] [16] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Clean Transcode Directory" Completed after 0 minute(s) and 0 seconds
+[2026-11-16 12:23:09.270 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: FFmpeg: "/usr/lib/jellyfin-ffmpeg/ffmpeg"
+[2026-11-16 12:23:09.278 +00:00] [INF] [7] Emby.Server.Implementations.ApplicationHost: ServerId: "f6c96aebec734b3c907450d2f2560a1b"
+[2026-11-16 12:23:09.278 +00:00] [INF] [7] Emby.Server.Implementations.ApplicationHost: Core startup complete
+[2026-11-16 12:23:09.279 +00:00] [INF] [7] Main: Startup complete 0:00:13.3527332
+[2026-11-16 12:23:10.202 +00:00] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Update Plugins" Completed after 0 minute(s) and 1 seconds
+[2026-11-16 12:25:11.687 +00:00] [INF] [26] Emby.Server.Implementations.Session.SessionManager: Sending shutdown notifications
+[2026-11-16 12:25:11.718 +00:00] [INF] [26] Emby.Server.Implementations.IO.LibraryMonitor: Stopping directory watching for path "/media/movies"
+[2026-11-16 12:25:11.749 +00:00] [INF] [7] Main: Preparing the database for shutdown...
+[2026-11-16 12:25:11.946 +00:00] [INF] [7] Emby.Server.Implementations.ApplicationHost: Disposing "CoreAppHost"
+[2026-11-16 12:25:11.946 +00:00] [INF] [7] Emby.Server.Implementations.ApplicationHost: Disposing "Plugin"
+[2026-11-16 12:25:22.027 +00:00] [INF] [1] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:25:22.654 +00:00] [INF] [10] Jellyfin.Server.ServerSetupApp.SetupServer: Kestrel is listening on "0.0.0.0"
+[2026-11-16 12:25:22.735 +00:00] [INF] [10] Main: Jellyfin version: "12.4.0"
+[2026-11-16 12:25:22.745 +00:00] [INF] [10] Main: Environment Variables: ["[JELLYFIN_DATA_DIR, /config]", "[JELLYFIN_CACHE_DIR, /cache]", "[JELLYFIN_LOG_DIR, /config/log]", "[JELLYFIN_WEB_DIR, /jellyfin/jellyfin-web]", "[JELLYFIN_CONFIG_DIR, /config/config]", "[JELLYFIN_FFMPEG, /usr/lib/jellyfin-ffmpeg/ffmpeg]"]
+[2026-11-16 12:25:22.750 +00:00] [INF] [10] Main: Arguments: ["/jellyfin/jellyfin.dll"]
+[2026-11-16 12:25:22.751 +00:00] [INF] [10] Main: Operating system: "Debian GNU/Linux 13 (trixie)"
+[2026-11-16 12:25:22.751 +00:00] [INF] [10] Main: Architecture: X64
+[2026-11-16 12:25:22.752 +00:00] [INF] [10] Main: 64-Bit Process: True
+[2026-11-16 12:25:22.753 +00:00] [INF] [10] Main: User Interactive: True
+[2026-11-16 12:25:22.753 +00:00] [INF] [10] Main: Processor count: 16
+[2026-11-16 12:25:22.753 +00:00] [INF] [10] Main: Program data path: "/config"
+[2026-11-16 12:25:22.753 +00:00] [INF] [10] Main: Log directory path: "/config/log"
+[2026-11-16 12:25:22.754 +00:00] [INF] [10] Main: Config directory path: "/config/config"
+[2026-11-16 12:25:22.754 +00:00] [INF] [10] Main: Cache path: "/cache"
+[2026-11-16 12:25:22.756 +00:00] [INF] [10] Main: Temp directory path: "/tmp/jellyfin"
+[2026-11-16 12:25:22.757 +00:00] [INF] [10] Main: Web resources path: "/jellyfin/jellyfin-web"
+[2026-11-16 12:25:22.757 +00:00] [INF] [10] Main: Application directory: "/jellyfin/"
+[2026-11-16 12:25:22.781 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/config/data"` (Network) successfully checked with "80.4GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:25:22.782 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/cache"` (Fixed) successfully checked with "892.3GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:25:22.785 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/config"` (Network) successfully checked with "80.4GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:25:22.801 +00:00] [INF] [10] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:25:22.992 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-11-16 12:25:23.012 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-11-16 12:25:23.016 +00:00] [INF] [10] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-11-16 12:25:23.119 +00:00] [INF] [10] Jellyfin.Server.Migrations.JellyfinMigrationService: Initialise Migration service.
+[2026-11-16 12:25:25.661 +00:00] [INF] [10] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:25:25.680 +00:00] [WRN] [13] Microsoft.Extensions.Diagnostics.HealthChecks.DefaultHealthCheckService: Health check "StartupCheck" with status Degraded completed after 2.501ms with message '"Server is still starting up."'
+[2026-11-16 12:25:25.759 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: Loading assemblies
+[2026-11-16 12:25:25.856 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Defined LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-11-16 12:25:25.857 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Defined LAN exclusions: []
+[2026-11-16 12:25:25.861 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Used LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-11-16 12:25:25.865 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Filtered interface addresses: ["127.0.0.1", "172.24.0.3"]
+[2026-11-16 12:25:25.866 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Bind Addresses ["0.0.0.0"]
+[2026-11-16 12:25:25.866 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Remote IP filter is "Allowlist"
+[2026-11-16 12:25:25.867 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Filtered subnets: []
+[2026-11-16 12:25:26.354 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-11-16 12:25:26.355 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-11-16 12:25:26.356 +00:00] [INF] [10] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-11-16 12:25:26.487 +00:00] [INF] [10] Main: Prepare system for possible migrations
+[2026-11-16 12:25:26.914 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "TMDb" "12.4.0.0"
+[2026-11-16 12:25:26.916 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "Studio Images" "12.4.0.0"
+[2026-11-16 12:25:26.918 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "OMDb" "12.4.0.0"
+[2026-11-16 12:25:26.959 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "MusicBrainz" "12.4.0.0"
+[2026-11-16 12:25:26.960 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "ListenBrainz Similarity Provider" "12.4.0.0"
+[2026-11-16 12:25:26.961 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "AudioDB" "12.4.0.0"
+[2026-11-16 12:25:27.090 +00:00] [INF] [10] Emby.Server.Implementations.Library.Search.SearchManager: Registered 0 external search providers: "". Fallback providers: "Database (priority 100)"
+[2026-11-16 12:25:27.834 +00:00] [INF] [10] Main: Kestrel is listening on "0.0.0.0"
+[2026-11-16 12:25:30.488 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: Running startup tasks
+[2026-11-16 12:25:30.505 +00:00] [INF] [16] Emby.Server.Implementations.IO.LibraryMonitor: Watching directory "/media/movies"
+[2026-11-16 12:25:30.540 +00:00] [INF] [10] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Generate Trickplay Images" set to fire at 2026-11-17 03:00:00.000 +00:00, which is 14:34:29.4594201 from now.
+[2026-11-16 12:25:30.578 +00:00] [INF] [10] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Extract Chapter Images" set to fire at 2026-11-17 02:00:00.000 +00:00, which is 13:34:29.4218552 from now.
+[2026-11-16 12:25:30.777 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Found ffmpeg version "8.1.3"
+[2026-11-16 12:25:30.877 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "decoders": ["libdav1d", "av1", "av1_cuvid", "av1_qsv", "h264", "h264_qsv", "h264_cuvid", "hevc", "hevc_qsv", "hevc_cuvid", "mpeg2video", "mpeg2_qsv", "mpeg2_cuvid", "mpeg4", "mpeg4_cuvid", "msmpeg4", "vc1_qsv", "vc1_cuvid", "vp8", "libvpx", "vp8_cuvid", "vp8_qsv", "vp9", "libvpx-vp9", "vp9_cuvid", "vp9_qsv", "aac", "ac3", "ac4", "dca", "flac", "mp3", "truehd"]
+[2026-11-16 12:25:30.925 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "encoders": ["libsvtav1", "av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi", "libx264", "h264_amf", "h264_nvenc", "h264_qsv", "h264_v4l2m2m", "h264_vaapi", "libx265", "hevc_amf", "hevc_nvenc", "hevc_qsv", "hevc_vaapi", "mjpeg_qsv", "mjpeg_vaapi", "aac", "libfdk_aac", "ac3", "alac", "dca", "flac", "libmp3lame", "libopus", "truehd", "libvorbis", "srt"]
+[2026-11-16 12:25:30.996 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available filters: ["bwdif_cuda", "bwdif_opencl", "deinterlace_qsv", "deinterlace_vaapi", "flip_vulkan", "hwupload_cuda", "hwupload_vaapi", "libplacebo", "overlay_opencl", "overlay_qsv", "overlay_vaapi", "overlay_vulkan", "overlay_cuda", "procamp_vaapi", "scale_cuda", "scale_opencl", "scale_qsv", "scale_vaapi", "scale_vulkan", "tonemapx", "tonemap_cuda", "tonemap_opencl", "tonemap_vaapi", "transpose_cuda", "transpose_opencl", "transpose_vaapi", "transpose_vulkan", "vpp_qsv", "yadif_cuda", "yadif_opencl", "zscale", "alphasrc"]
+[2026-11-16 12:25:31.570 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available hwaccel types: ["cuda", "vaapi", "qsv", "drm", "opencl", "vulkan", "amf"]
+[2026-11-16 12:25:33.387 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: FFmpeg: "/usr/lib/jellyfin-ffmpeg/ffmpeg"
+[2026-11-16 12:25:33.393 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: ServerId: "f6c96aebec734b3c907450d2f2560a1b"
+[2026-11-16 12:25:33.393 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: Core startup complete
+[2026-11-16 12:25:33.394 +00:00] [INF] [10] Main: Startup complete 0:00:12.4585417
+[2026-11-16 12:25:33.658 +00:00] [INF] [16] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Clean Transcode Directory" Completed after 0 minute(s) and 0 seconds
+[2026-11-16 12:25:34.547 +00:00] [INF] [16] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Update Plugins" Completed after 0 minute(s) and 0 seconds
+[2026-11-16 12:33:22.373 +00:00] [INF] [1] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:33:22.918 +00:00] [INF] [9] Jellyfin.Server.ServerSetupApp.SetupServer: Kestrel is listening on "0.0.0.0"
+[2026-11-16 12:33:22.988 +00:00] [INF] [9] Main: Jellyfin version: "12.4.0"
+[2026-11-16 12:33:22.995 +00:00] [INF] [9] Main: Environment Variables: ["[JELLYFIN_WEB_DIR, /jellyfin/jellyfin-web]", "[JELLYFIN_CONFIG_DIR, /config/config]", "[JELLYFIN_LOG_DIR, /config/log]", "[JELLYFIN_FFMPEG, /usr/lib/jellyfin-ffmpeg/ffmpeg]", "[JELLYFIN_CACHE_DIR, /cache]", "[JELLYFIN_DATA_DIR, /config]"]
+[2026-11-16 12:33:22.999 +00:00] [INF] [9] Main: Arguments: ["/jellyfin/jellyfin.dll"]
+[2026-11-16 12:33:22.999 +00:00] [INF] [9] Main: Operating system: "Debian GNU/Linux 13 (trixie)"
+[2026-11-16 12:33:23.000 +00:00] [INF] [9] Main: Architecture: X64
+[2026-11-16 12:33:23.001 +00:00] [INF] [9] Main: 64-Bit Process: True
+[2026-11-16 12:33:23.001 +00:00] [INF] [9] Main: User Interactive: True
+[2026-11-16 12:33:23.001 +00:00] [INF] [9] Main: Processor count: 16
+[2026-11-16 12:33:23.001 +00:00] [INF] [9] Main: Program data path: "/config"
+[2026-11-16 12:33:23.001 +00:00] [INF] [9] Main: Log directory path: "/config/log"
+[2026-11-16 12:33:23.001 +00:00] [INF] [9] Main: Config directory path: "/config/config"
+[2026-11-16 12:33:23.001 +00:00] [INF] [9] Main: Cache path: "/cache"
+[2026-11-16 12:33:23.002 +00:00] [INF] [9] Main: Temp directory path: "/tmp/jellyfin"
+[2026-11-16 12:33:23.002 +00:00] [INF] [9] Main: Web resources path: "/jellyfin/jellyfin-web"
+[2026-11-16 12:33:23.002 +00:00] [INF] [9] Main: Application directory: "/jellyfin/"
+[2026-11-16 12:33:23.021 +00:00] [INF] [9] Jellyfin.Server.Startup: Storage path `"/config/data"` (Network) successfully checked with "80.3GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:33:23.022 +00:00] [INF] [9] Jellyfin.Server.Startup: Storage path `"/cache"` (Fixed) successfully checked with "892.2GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:33:23.025 +00:00] [INF] [9] Jellyfin.Server.Startup: Storage path `"/config"` (Network) successfully checked with "80.3GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:33:23.038 +00:00] [INF] [9] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:33:23.194 +00:00] [INF] [9] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-11-16 12:33:23.210 +00:00] [INF] [9] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-11-16 12:33:23.213 +00:00] [INF] [9] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-11-16 12:33:23.318 +00:00] [INF] [9] Jellyfin.Server.Migrations.JellyfinMigrationService: Initialise Migration service.
+[2026-11-16 12:33:25.845 +00:00] [INF] [9] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:33:25.916 +00:00] [INF] [9] Emby.Server.Implementations.ApplicationHost: Loading assemblies
+[2026-11-16 12:33:26.002 +00:00] [INF] [9] Jellyfin.Networking.Manager.NetworkManager: Defined LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-11-16 12:33:26.003 +00:00] [INF] [9] Jellyfin.Networking.Manager.NetworkManager: Defined LAN exclusions: []
+[2026-11-16 12:33:26.008 +00:00] [INF] [9] Jellyfin.Networking.Manager.NetworkManager: Used LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-11-16 12:33:26.012 +00:00] [INF] [9] Jellyfin.Networking.Manager.NetworkManager: Filtered interface addresses: ["127.0.0.1", "172.24.0.3"]
+[2026-11-16 12:33:26.012 +00:00] [INF] [9] Jellyfin.Networking.Manager.NetworkManager: Bind Addresses ["0.0.0.0"]
+[2026-11-16 12:33:26.013 +00:00] [INF] [9] Jellyfin.Networking.Manager.NetworkManager: Remote IP filter is "Allowlist"
+[2026-11-16 12:33:26.013 +00:00] [INF] [9] Jellyfin.Networking.Manager.NetworkManager: Filtered subnets: []
+[2026-11-16 12:33:26.288 +00:00] [INF] [9] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-11-16 12:33:26.289 +00:00] [INF] [9] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-11-16 12:33:26.290 +00:00] [INF] [9] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-11-16 12:33:26.415 +00:00] [INF] [9] Main: Prepare system for possible migrations
+[2026-11-16 12:33:26.568 +00:00] [WRN] [16] Microsoft.Extensions.Diagnostics.HealthChecks.DefaultHealthCheckService: Health check "StartupCheck" with status Degraded completed after 1.8639ms with message '"Server is still starting up."'
+[2026-11-16 12:33:26.932 +00:00] [INF] [9] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "TMDb" "12.4.0.0"
+[2026-11-16 12:33:26.934 +00:00] [INF] [9] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "Studio Images" "12.4.0.0"
+[2026-11-16 12:33:26.936 +00:00] [INF] [9] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "OMDb" "12.4.0.0"
+[2026-11-16 12:33:26.978 +00:00] [INF] [9] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "MusicBrainz" "12.4.0.0"
+[2026-11-16 12:33:26.979 +00:00] [INF] [9] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "ListenBrainz Similarity Provider" "12.4.0.0"
+[2026-11-16 12:33:26.980 +00:00] [INF] [9] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "AudioDB" "12.4.0.0"
+[2026-11-16 12:33:27.098 +00:00] [INF] [9] Emby.Server.Implementations.Library.Search.SearchManager: Registered 0 external search providers: "". Fallback providers: "Database (priority 100)"
+[2026-11-16 12:33:27.868 +00:00] [INF] [10] Main: Kestrel is listening on "0.0.0.0"
+[2026-11-16 12:33:29.879 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: Running startup tasks
+[2026-11-16 12:33:29.891 +00:00] [INF] [9] Emby.Server.Implementations.IO.LibraryMonitor: Watching directory "/media/movies"
+[2026-11-16 12:33:29.903 +00:00] [INF] [10] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Generate Trickplay Images" set to fire at 2026-11-17 03:00:00.000 +00:00, which is 14:26:30.0964466 from now.
+[2026-11-16 12:33:29.931 +00:00] [INF] [10] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Extract Chapter Images" set to fire at 2026-11-17 02:00:00.000 +00:00, which is 13:26:30.0684370 from now.
+[2026-11-16 12:33:30.087 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Found ffmpeg version "8.1.3"
+[2026-11-16 12:33:30.167 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "decoders": ["libdav1d", "av1", "av1_cuvid", "av1_qsv", "h264", "h264_qsv", "h264_cuvid", "hevc", "hevc_qsv", "hevc_cuvid", "mpeg2video", "mpeg2_qsv", "mpeg2_cuvid", "mpeg4", "mpeg4_cuvid", "msmpeg4", "vc1_qsv", "vc1_cuvid", "vp8", "libvpx", "vp8_cuvid", "vp8_qsv", "vp9", "libvpx-vp9", "vp9_cuvid", "vp9_qsv", "aac", "ac3", "ac4", "dca", "flac", "mp3", "truehd"]
+[2026-11-16 12:33:30.205 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "encoders": ["libsvtav1", "av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi", "libx264", "h264_amf", "h264_nvenc", "h264_qsv", "h264_v4l2m2m", "h264_vaapi", "libx265", "hevc_amf", "hevc_nvenc", "hevc_qsv", "hevc_vaapi", "mjpeg_qsv", "mjpeg_vaapi", "aac", "libfdk_aac", "ac3", "alac", "dca", "flac", "libmp3lame", "libopus", "truehd", "libvorbis", "srt"]
+[2026-11-16 12:33:30.244 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available filters: ["bwdif_cuda", "bwdif_opencl", "deinterlace_qsv", "deinterlace_vaapi", "flip_vulkan", "hwupload_cuda", "hwupload_vaapi", "libplacebo", "overlay_opencl", "overlay_qsv", "overlay_vaapi", "overlay_vulkan", "overlay_cuda", "procamp_vaapi", "scale_cuda", "scale_opencl", "scale_qsv", "scale_vaapi", "scale_vulkan", "tonemapx", "tonemap_cuda", "tonemap_opencl", "tonemap_vaapi", "transpose_cuda", "transpose_opencl", "transpose_vaapi", "transpose_vulkan", "vpp_qsv", "yadif_cuda", "yadif_opencl", "zscale", "alphasrc"]
+[2026-11-16 12:33:30.800 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available hwaccel types: ["cuda", "vaapi", "qsv", "drm", "opencl", "vulkan", "amf"]
+[2026-11-16 12:33:32.629 +00:00] [INF] [10] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: FFmpeg: "/usr/lib/jellyfin-ffmpeg/ffmpeg"
+[2026-11-16 12:33:32.635 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: ServerId: "f6c96aebec734b3c907450d2f2560a1b"
+[2026-11-16 12:33:32.636 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: Core startup complete
+[2026-11-16 12:33:32.636 +00:00] [INF] [10] Main: Startup complete 0:00:11.0331387
+[2026-11-16 12:33:32.990 +00:00] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Clean Transcode Directory" Completed after 0 minute(s) and 0 seconds
+[2026-11-16 12:33:33.856 +00:00] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Update Plugins" Completed after 0 minute(s) and 0 seconds
+[2026-11-16 12:37:23.702 +00:00] [INF] [31] Emby.Server.Implementations.Session.SessionManager: Sending shutdown notifications
+[2026-11-16 12:37:23.715 +00:00] [INF] [31] Emby.Server.Implementations.IO.LibraryMonitor: Stopping directory watching for path "/media/movies"
+[2026-11-16 12:37:23.740 +00:00] [INF] [32] Main: Preparing the database for shutdown...
+[2026-11-16 12:37:23.909 +00:00] [INF] [32] Emby.Server.Implementations.ApplicationHost: Disposing "CoreAppHost"
+[2026-11-16 12:37:23.910 +00:00] [INF] [32] Emby.Server.Implementations.ApplicationHost: Disposing "Plugin"
+[2026-11-16 12:38:17.801 +00:00] [INF] [1] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:38:18.280 +00:00] [INF] [10] Jellyfin.Server.ServerSetupApp.SetupServer: Kestrel is listening on "0.0.0.0"
+[2026-11-16 12:38:18.352 +00:00] [INF] [10] Main: Jellyfin version: "12.4.0"
+[2026-11-16 12:38:18.358 +00:00] [INF] [10] Main: Environment Variables: ["[JELLYFIN_CONFIG_DIR, /config/config]", "[JELLYFIN_LOG_DIR, /config/log]", "[JELLYFIN_CACHE_DIR, /cache]", "[JELLYFIN_FFMPEG, /usr/lib/jellyfin-ffmpeg/ffmpeg]", "[JELLYFIN_DATA_DIR, /config]", "[JELLYFIN_WEB_DIR, /jellyfin/jellyfin-web]"]
+[2026-11-16 12:38:18.363 +00:00] [INF] [10] Main: Arguments: ["/jellyfin/jellyfin.dll"]
+[2026-11-16 12:38:18.363 +00:00] [INF] [10] Main: Operating system: "Debian GNU/Linux 13 (trixie)"
+[2026-11-16 12:38:18.364 +00:00] [INF] [10] Main: Architecture: X64
+[2026-11-16 12:38:18.365 +00:00] [INF] [10] Main: 64-Bit Process: True
+[2026-11-16 12:38:18.365 +00:00] [INF] [10] Main: User Interactive: True
+[2026-11-16 12:38:18.365 +00:00] [INF] [10] Main: Processor count: 16
+[2026-11-16 12:38:18.366 +00:00] [INF] [10] Main: Program data path: "/config"
+[2026-11-16 12:38:18.367 +00:00] [INF] [10] Main: Log directory path: "/config/log"
+[2026-11-16 12:38:18.367 +00:00] [INF] [10] Main: Config directory path: "/config/config"
+[2026-11-16 12:38:18.367 +00:00] [INF] [10] Main: Cache path: "/cache"
+[2026-11-16 12:38:18.369 +00:00] [INF] [10] Main: Temp directory path: "/tmp/jellyfin"
+[2026-11-16 12:38:18.369 +00:00] [INF] [10] Main: Web resources path: "/jellyfin/jellyfin-web"
+[2026-11-16 12:38:18.370 +00:00] [INF] [10] Main: Application directory: "/jellyfin/"
+[2026-11-16 12:38:18.395 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/config/data"` (Network) successfully checked with "80.6GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:38:18.397 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/cache"` (Fixed) successfully checked with "892.3GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:38:18.401 +00:00] [INF] [10] Jellyfin.Server.Startup: Storage path `"/config"` (Network) successfully checked with "80.6GiB" free which is over the minimum of "2GiB".
+[2026-11-16 12:38:18.417 +00:00] [INF] [10] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:38:18.552 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-11-16 12:38:18.568 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-11-16 12:38:18.571 +00:00] [INF] [10] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-11-16 12:38:18.655 +00:00] [INF] [10] Jellyfin.Server.Migrations.JellyfinMigrationService: Initialise Migration service.
+[2026-11-16 12:38:20.942 +00:00] [INF] [10] Emby.Server.Implementations.AppBase.BaseConfigurationManager: Setting cache path: "/cache"
+[2026-11-16 12:38:21.020 +00:00] [INF] [10] Emby.Server.Implementations.ApplicationHost: Loading assemblies
+[2026-11-16 12:38:21.112 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Defined LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-11-16 12:38:21.112 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Defined LAN exclusions: []
+[2026-11-16 12:38:21.122 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Used LAN subnets: ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+[2026-11-16 12:38:21.127 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Filtered interface addresses: ["127.0.0.1", "172.24.0.4"]
+[2026-11-16 12:38:21.127 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Bind Addresses ["0.0.0.0"]
+[2026-11-16 12:38:21.128 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Remote IP filter is "Allowlist"
+[2026-11-16 12:38:21.128 +00:00] [INF] [10] Jellyfin.Networking.Manager.NetworkManager: Filtered subnets: []
+[2026-11-16 12:38:21.648 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLite connection string: "Data Source=/config/data/jellyfin.db;Cache=Private;Default Timeout=60;Pooling=True"
+[2026-11-16 12:38:21.649 +00:00] [INF] [10] Jellyfin.Database.Providers.Sqlite.SqliteDatabaseProvider: SQLITE connection pragma command set to: 
+"PRAGMA locking_mode=NORMAL;
+PRAGMA journal_size_limit=134217728;
+PRAGMA synchronous=1;
+PRAGMA temp_store=2;
+"
+[2026-11-16 12:38:21.650 +00:00] [INF] [10] Jellyfin.Database.Implementations.Locking.NoLockBehavior: The database locking mode has been set to: NoLock.
+[2026-11-16 12:38:21.715 +00:00] [WRN] [7] Microsoft.Extensions.Diagnostics.HealthChecks.DefaultHealthCheckService: Health check "StartupCheck" with status Degraded completed after 2.7772ms with message '"Server is still starting up."'
+[2026-11-16 12:38:21.776 +00:00] [INF] [10] Main: Prepare system for possible migrations
+[2026-11-16 12:38:22.219 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "TMDb" "12.4.0.0"
+[2026-11-16 12:38:22.221 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "Studio Images" "12.4.0.0"
+[2026-11-16 12:38:22.222 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "OMDb" "12.4.0.0"
+[2026-11-16 12:38:22.267 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "MusicBrainz" "12.4.0.0"
+[2026-11-16 12:38:22.269 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "ListenBrainz Similarity Provider" "12.4.0.0"
+[2026-11-16 12:38:22.270 +00:00] [INF] [10] Emby.Server.Implementations.Plugins.PluginManager: Loaded plugin: "AudioDB" "12.4.0.0"
+[2026-11-16 12:38:22.411 +00:00] [INF] [10] Emby.Server.Implementations.Library.Search.SearchManager: Registered 0 external search providers: "". Fallback providers: "Database (priority 100)"
+[2026-11-16 12:38:23.150 +00:00] [INF] [7] Main: Kestrel is listening on "0.0.0.0"
+[2026-11-16 12:38:24.995 +00:00] [INF] [7] Emby.Server.Implementations.ApplicationHost: Running startup tasks
+[2026-11-16 12:38:25.014 +00:00] [INF] [10] Emby.Server.Implementations.IO.LibraryMonitor: Watching directory "/media/movies"
+[2026-11-16 12:38:25.035 +00:00] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Generate Trickplay Images" set to fire at 2026-11-17 03:00:00.000 +00:00, which is 14:21:34.9653648 from now.
+[2026-11-16 12:38:25.068 +00:00] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: Daily trigger for "Extract Chapter Images" set to fire at 2026-11-17 02:00:00.000 +00:00, which is 13:21:34.9315798 from now.
+[2026-11-16 12:38:25.219 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Found ffmpeg version "8.1.3"
+[2026-11-16 12:38:25.300 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "decoders": ["libdav1d", "av1", "av1_cuvid", "av1_qsv", "h264", "h264_qsv", "h264_cuvid", "hevc", "hevc_qsv", "hevc_cuvid", "mpeg2video", "mpeg2_qsv", "mpeg2_cuvid", "mpeg4", "mpeg4_cuvid", "msmpeg4", "vc1_qsv", "vc1_cuvid", "vp8", "libvpx", "vp8_cuvid", "vp8_qsv", "vp9", "libvpx-vp9", "vp9_cuvid", "vp9_qsv", "aac", "ac3", "ac4", "dca", "flac", "mp3", "truehd"]
+[2026-11-16 12:38:25.349 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available "encoders": ["libsvtav1", "av1_nvenc", "av1_qsv", "av1_amf", "av1_vaapi", "libx264", "h264_amf", "h264_nvenc", "h264_qsv", "h264_v4l2m2m", "h264_vaapi", "libx265", "hevc_amf", "hevc_nvenc", "hevc_qsv", "hevc_vaapi", "mjpeg_qsv", "mjpeg_vaapi", "aac", "libfdk_aac", "ac3", "alac", "dca", "flac", "libmp3lame", "libopus", "truehd", "libvorbis", "srt"]
+[2026-11-16 12:38:25.409 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available filters: ["bwdif_cuda", "bwdif_opencl", "deinterlace_qsv", "deinterlace_vaapi", "flip_vulkan", "hwupload_cuda", "hwupload_vaapi", "libplacebo", "overlay_opencl", "overlay_qsv", "overlay_vaapi", "overlay_vulkan", "overlay_cuda", "procamp_vaapi", "scale_cuda", "scale_opencl", "scale_qsv", "scale_vaapi", "scale_vulkan", "tonemapx", "tonemap_cuda", "tonemap_opencl", "tonemap_vaapi", "transpose_cuda", "transpose_opencl", "transpose_vaapi", "transpose_vulkan", "vpp_qsv", "yadif_cuda", "yadif_opencl", "zscale", "alphasrc"]
+[2026-11-16 12:38:25.943 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: Available hwaccel types: ["cuda", "vaapi", "qsv", "drm", "opencl", "vulkan", "amf"]
+[2026-11-16 12:38:27.762 +00:00] [INF] [7] MediaBrowser.MediaEncoding.Encoder.MediaEncoder: FFmpeg: "/usr/lib/jellyfin-ffmpeg/ffmpeg"
+[2026-11-16 12:38:27.768 +00:00] [INF] [7] Emby.Server.Implementations.ApplicationHost: ServerId: "f6c96aebec734b3c907450d2f2560a1b"
+[2026-11-16 12:38:27.768 +00:00] [INF] [7] Emby.Server.Implementations.ApplicationHost: Core startup complete
+[2026-11-16 12:38:27.769 +00:00] [INF] [7] Main: Startup complete 0:00:10.9672504
+[2026-11-16 12:38:28.132 +00:00] [INF] [10] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Clean Transcode Directory" Completed after 0 minute(s) and 0 seconds
