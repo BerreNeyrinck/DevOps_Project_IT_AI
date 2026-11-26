@@ -1,0 +1,15 @@
+[2026-11-17 08:06:05.308 +00:00] [INF] [27] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:07:06.597 +00:00] [INF] [32] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:08:06.614 +00:00] [INF] [38] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:09:06.625 +00:00] [INF] [40] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:10:06.638 +00:00] [INF] [41] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:11:06.652 +00:00] [INF] [47] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:12:06.664 +00:00] [INF] [53] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:13:06.678 +00:00] [INF] [55] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:14:06.690 +00:00] [INF] [60] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:15:06.702 +00:00] [INF] [62] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-17 08:15:33.120 +00:00] [INF] [57] Emby.Server.Implementations.Session.SessionManager: Sending shutdown notifications
+[2026-11-17 08:15:33.141 +00:00] [INF] [57] Emby.Server.Implementations.IO.LibraryMonitor: Stopping directory watching for path "/media/movies"
+[2026-11-17 08:15:33.200 +00:00] [INF] [66] Main: Preparing the database for shutdown...
+[2026-11-17 08:15:33.439 +00:00] [INF] [66] Emby.Server.Implementations.ApplicationHost: Disposing "CoreAppHost"
+[2026-11-17 08:15:33.439 +00:00] [INF] [66] Emby.Server.Implementations.ApplicationHost: Disposing "Plugin"
