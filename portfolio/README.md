@@ -1,76 +1,133 @@
-# Nymphis marem
+# Berre Neyrinck
 
-## Me movetur memori et
+> IT (AI) student with a background in computer engineering and a Unity game programming minor.
 
-Lorem markdownum Alphenor septenis voto Thaumas `throughputSo` alium nec bacae
-gerebat vitta. Poscunt `machine` iunxit salutis `ssd` Cadme ipsi perque et
-quinque significent ubera praesagaque caedis regna!
+- GitHub: https://github.com/BerreNeyrinck
+- LinkedIn: https://www.linkedin.com/in/berre-neyrinck-779244385/
+- Email: Neyrinckberre@hotmail.com
 
-Nullae Athon, vocas multa, magni nunc sagitta `compression` Gradivus umida quod
-artes palustribus colla durasse, Pasiphaeia hinc abdita! Nubibus `box` captum.
-Tanta edax sola fibula pars, quaerenti, oculos **dignatus**, et.
+---
 
-## Armos stirpe versata qui
+## About me
 
-Dumque cervis coeperunt procul concita imbribus clivo orbi proles olim vilibus,
-cardine deum putat cultus. Pars abest, silentia nec Niobe figuras cornua verbis
-senta Anthedone [posset hostiliter](#se-vipereas-tamen) falsa, **aequorea quid**
-dextrae inhaesit `intranet_web_contextual`. Vincirem magis de ille `code` sim,
-Haec tergum modico, me laniabat. Lemnos ea correpto aliquidque vestigia defecto.
+I'm an IT student at AP University (Antwerp), currently specialising in Information Technology & AI. I come from a computer engineering background (Internet of Things) and completed a minor in Unity game programming, graduating cum laude. I enjoy building things end to end: from sensor hardware and embedded software to backends, containers and CI/CD pipelines.
 
-    sku *= 25;
-    if (exploit.wildcardMinimizeExternal(memoryMount(12, bar_dram_read,
-            runtime), pcJsf.screenshot_digital_cache.lcd(text_spoofing,
-            ring_card, iscsi)) <= 3) {
-        mirror = plainDropSip;
-        installerPci.apple = 3 - row_drop_netmask;
-        flowchart.password += routerModifier(superscalar);
-    }
-    if (ppl_gis_hard(shellSnmp + 4, database_rj + image_pretest,
-            e.ssd.resources_twitter(2, shell_icann_image))) {
-        secondaryKindle *= definition * executableVpiTablet;
-    }
-    pci = duplex.editorDimmIcon(-5, guid, undo_ole_ups);
-    if (-4) {
-        kbpsAddress.w_disk += -4 - siteCommerce.left(camelcase_white_pop);
-        waisHashtag(server);
-        drive *= 54;
-    } else {
-        mashup.pipeline = analyst_tutorial - printer;
-        kernel_irq_prompt.sql += hdmi_real * pramDvr + margin_smm_spam(dslam,
-                3);
-    }
+---
 
-## Melius essent aegra inimica
+## Experience
 
-Solito quae. Nunc qua aggere mansit, quoque sive, illi tenentem [felicisque
-terra](#melius-essent-aegra-inimica) reliquerat gaudet supremos urbs pennas: ea.
+### Public speaker, IT & IoT course at AP University
 
-1. Auras sola erat iuppiter venturorumque quem et
-2. Tenetur esse Graias laedere imperat intrepidos petiitque
-3. Tali volvitur
-4. Rapi tum insequitur nereides omnis
-5. Aspera palustres faciem mearent peregrino tamen
-6. Ecce potius in
+Welcomed freshmen enrolling in the IT courses at AP University and explained the ins and outs of IoT and what the IoT course entails.
 
-## Se vipereas tamen
+### Embedded engineer, NCS Systems
+*Dec 2026 - Feb 2026* <!-- CHECK: start date is after end date on the CV -->
 
-Nec ergo posses, noctis partem spectent, se Iovis te bacchae. Vestri nihil;
-semianimi admonita cum fama a ferebat legem locis figat, credens orbem fumantia
-cervus. *Iunonia pariter sim* optastis roseum, quoque obest luctata diversi tibi
-nato. Canentem cana videt nautae fictos?
+Internship focused on optimising the developer back-end in Node-RED using custom implementations.
 
-## Opem illa iuves monte
+### Bioreactor monitoring project, Kimbiji
+*Dec 2026 - Feb 2026* <!-- CHECK: start date is after end date on the CV -->
 
-Vox qui **trementia** deductas unda foramina non atque dextera dis unam, que
-rerum exemplum contra. Divis suis latus causamque aevi illa Amathunta? Illam
-aures refert moventem sententia clara animi fixa denique. Fata mores addenda
-obversus fit tenenti, est sol eram clamavit densetur monet multaque, cum?
+Designed and built a sensor array for a bioreactor monitoring suite situated in Africa.
 
-    passwordInfringement.address += desktopLossyExpansion(output_desktop, vram,
-            function_boolean_ping) - 5 * programLossy;
-    powerpointBoot = duplex_half_integer + opticalGate;
-    var driver = whois(rt_copy(mailThird),
-            yahoo_cpu_management.alpha_tween.personal(ole_gigabyte, 1) / -5,
-            slashdot_monochrome);
-    cyberbullying = keyboard_impression * im_biometrics_media;
+### Climate data monitoring project, Tanzania
+*Dec 2025 - May 2025* <!-- CHECK: end date is before start date on the CV -->
+
+Designed, created and implemented a climate monitoring system in Tanzania, Africa.
+
+### All-round store clerk & assistant baker, Delhaize
+*Jul 2022 - May 2026*
+
+Student job alongside school and university.
+
+### Intern, Clearmedia (Proximus ISP)
+*Feb 2023 - Mar 2023*
+
+Internship providing cloud solutions to businesses.
+
+---
+
+## Education
+
+### Information Technology & AI, Artesis-Plantijn University of Applied Sciences Antwerp (AP)
+*Sep 2026 - present*
+
+### Computer Engineering, Internet of Things, Artesis-Plantijn University of Applied Sciences Antwerp (AP)
+*Sep 2023 - Jul 2026*
+
+- Minor: Unity Game Programming
+- Graduated cum laude
+
+### I²CT, Industrial Information and Communication Technology, GITOK-Bovenbouw Kalmthout
+*Sep 2021 - Jul 2023*
+
+---
+
+## Projects
+
+### Self-hosted services stack (Docker Compose + Traefik)
+A multi-service setup running behind a Traefik reverse proxy.
+
+- Reverse proxy with HTTPS on every service and HTTP-to-HTTPS redirect
+- Basic authentication via Traefik middleware
+- Services: Jellyfin media server, BorgUI backups, portfolio site, documentation site
+- **Tech:** Docker, Docker Compose, Traefik, Nginx
+
+### Pokedex
+A web app to browse Pokemon.
+
+- Angular frontend served by Nginx
+- Express API with MongoDB database
+- **Tech:** Angular, Node.js, Express, MongoDB, Docker
+
+### CI/CD pipeline with GitHub Actions
+Automated testing and container image publishing.
+
+- Runs tests on every push and pull request
+- Builds a Docker image and publishes it to GitHub Container Registry (ghcr.io)
+- **Tech:** GitHub Actions, Docker, GHCR
+
+### Climate and bioreactor monitoring (Tanzania / Kimbiji)
+IoT sensor systems for environmental and bioreactor monitoring in Africa. See the experience section above.
+
+### [Add: Unity game project]
+[Short description of a game you built during your Unity minor, what you learned, and a link.]
+
+---
+
+## Skills
+
+### Hard skills
+- **Programming:** Python, C#, JavaScript
+- **AI / ML:** PyTorch, TensorBoard
+- **DevOps:** Docker, Docker Compose, Traefik, GitHub Actions, Git
+- **Tools:** Microsoft Office 365
+- **Communication**
+
+### Soft skills
+Patient, quick learner, adaptable, skilled communicator, team player.
+
+---
+
+## Languages
+
+- Dutch
+- English
+
+---
+
+## Certifications
+
+- SCC (VCA), Safety Certificate for Contractors, 2022
+
+---
+
+## Hobbies
+
+Game development, programming.
+
+---
+
+## Contact
+
+Feel free to reach out via [LinkedIn](https://www.linkedin.com/in/berre-neyrinck-779244385/) or [email](mailto:Neyrinckberre@hotmail.com).
