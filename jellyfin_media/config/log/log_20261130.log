@@ -483,3 +483,9 @@ PRAGMA temp_store=2;
 [2026-11-30 18:00:27.462 +00:00] [INF] [65] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
 [2026-11-30 18:01:27.473 +00:00] [INF] [65] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
 [2026-11-30 18:02:27.486 +00:00] [INF] [64] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-30 18:03:27.501 +00:00] [INF] [64] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-11-30 18:03:31.781 +00:00] [INF] [59] Emby.Server.Implementations.Session.SessionManager: Sending shutdown notifications
+[2026-11-30 18:03:31.819 +00:00] [INF] [59] Emby.Server.Implementations.IO.LibraryMonitor: Stopping directory watching for path "/media/movies"
+[2026-11-30 18:03:31.921 +00:00] [INF] [48] Main: Preparing the database for shutdown...
+[2026-11-30 18:03:32.225 +00:00] [INF] [48] Emby.Server.Implementations.ApplicationHost: Disposing "CoreAppHost"
+[2026-11-30 18:03:32.226 +00:00] [INF] [48] Emby.Server.Implementations.ApplicationHost: Disposing "Plugin"

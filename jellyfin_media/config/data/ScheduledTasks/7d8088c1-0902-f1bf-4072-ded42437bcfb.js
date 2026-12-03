@@ -1,1 +1,1 @@
-{"StartTimeUtc":"2026-11-30T17:13:47.3821704Z","EndTimeUtc":"2026-11-30T17:13:47.3931477Z","Status":"Completed","Name":"Clean Transcode Directory","Key":"DeleteTranscodeFiles","Id":"7d8088c10902f1bf4072ded42437bcfb"}
+{"StartTimeUtc":"2026-12-03T12:13:40.2076343Z","EndTimeUtc":"2026-12-03T12:13:40.2166865Z","Status":"Completed","Name":"Clean Transcode Directory","Key":"DeleteTranscodeFiles","Id":"7d8088c10902f1bf4072ded42437bcfb"}
