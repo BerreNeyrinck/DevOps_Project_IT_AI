@@ -78,3 +78,21 @@ Traefik detecteert draaiende containers via de Docker socket en maakt de routers
 Alle compose-services draaien in het Compose-netwerk. De Pokedex-API gebruikt de Docker-servicenaam `mongodb` als databasehost, terwijl MongoDB zelf alleen gebonden is aan de lokale hostinterface. De Angular-container stuurt API-verzoeken intern door naar de Express-container. Persistentie wordt geregeld via het named volume `mongodb-data`, de Borg-volumes `borg_data` en `borg_cache`, en bind mounts voor Jellyfin-configuratie, mediabestanden en projectdata.
 
 Het deployment wordt momenteel lokaal aangeboden via de `.localhost`-domeinen en Traefik; er is geen VPS, externe reverse-proxy of CI/CD-deployment in de bestaande configuratie opgenomen.
+
+## Funnel
+
+Guide:
+https://tailscale.com/docs/features/tailscale-funnel 
+
+Hoe? Elke URL Veranderen van Localhost.<service> naar 
+`- traefik.http.routers.jellyfin-funnel.rule=Host(<machine>.<tailnet>.ts.net) && PathPrefix(/jellyfin)`
+
+
+1. Funnel enabelen op het tailnet
+2. IP zoeken dat ons gegeven wordt via de funnel
+3. IP instellen in dockerhub
+4. 
+
+We zeggen "website moet gelijk zijn aan *.ts.net && moet eindigen met de prefix "..."
+
+!!!!!!! 
