@@ -71,7 +71,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-De afhankelijkheden worden automatisch gebouwd of opgehaald: Traefik gebruikt een bestaand Docker-image, Jellyfin, MongoDB, Nginx en Borg UI gebruiken hun respectieve images, en de Pokedex bouwt een Express- en een Angular-image via hun Dockerfiles.
+De dependencies worden automatisch gebouwd bij compose up. 
 
 Traefik detecteert draaiende containers via de Docker socket en maakt de routers op basis van de labels in `docker-compose.yml`. Het systeem verwacht de lokale hostnamen `traefik.localhost`, `jellyfin.localhost`, `pokedex.localhost`, `portfolio.localhost`, `borg.localhost` en `uitleg.localhost`. De HTTP-poort 80 wordt doorverwezen naar HTTPS op poort 443. De lokale TLS-certificaten staan in `certs/`; voor een productieomgeving moeten deze worden vervangen door geldige certificaten.
 

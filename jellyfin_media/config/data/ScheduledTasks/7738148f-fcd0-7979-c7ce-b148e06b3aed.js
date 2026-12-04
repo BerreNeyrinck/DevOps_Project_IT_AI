@@ -1,1 +1,1 @@
-{"StartTimeUtc":"2026-11-16T11:46:46.5616216Z","EndTimeUtc":"2026-11-16T11:46:55.1240178Z","Status":"Completed","Name":"Mediabibliotheek scannen","Key":"RefreshLibrary","Id":"7738148ffcd07979c7ceb148e06b3aed"}
+{"StartTimeUtc":"2026-12-04T10:59:51.7379365Z","EndTimeUtc":"2026-12-04T11:00:05.7728787Z","Status":"Completed","Name":"Mediabibliotheek scannen","Key":"RefreshLibrary","Id":"7738148ffcd07979c7ceb148e06b3aed"}
