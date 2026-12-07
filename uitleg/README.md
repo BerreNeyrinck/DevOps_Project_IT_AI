@@ -47,7 +47,7 @@ MongoDB is alleen toegankelijk via `127.0.0.1:37017` op de host en vertaalt naar
 ### algemeen doel
 De Portfolio service dient om een persoonlijke website op te zetten waar ik projecten en info over mezelf zou kunnen tonen. Een website hiervoor maken i.p.v een Linkedin/Standaard CV is een leuke "unieke" manier om aan geïnteresseerde te tonen wat ik allemaal al gedaan heb in mijn carriëre! Ik zou hier in de toekomst graag ook nog buttons/tabs insteken waar ik meer uitleg geef over speciale dingen die ik al gedaan heb.
 ### motivatie
-
+Zelf een website hebben waar je op een meer unieke manier achievements/milestones in mijn carriëre kan tonen kan zeer handig zijn om mogelijks recruiters aan te trekken voor een job te vinden. Het is ook een mooie plek om mogelijks een blog bij te houden "on te side". 
 ### technische opmerkingen
 Het portfolio is een zelfstandige HTML/CSS/JavaScript-pagina in `portfolio/index.html`. De officiële Nginx 1.31.8-image serveert deze map rechtstreeks via een bind mount op `/usr/share/nginx/html`.
 
@@ -67,9 +67,12 @@ De volledige projectmap wordt gemount op `/local/project` en `borg-repos/` op `/
 Het volledige systeem wordt vanuit de hoofdmap van het project met Docker Compose gestart:
 
 ```powershell
+tailscale funnel -bg 8080 (poort van traefik!)
 docker compose up -d --build
 docker compose ps
 ```
+
+## Van lokaale deployment naar tailscale:
 
 De dependencies worden automatisch gebouwd bij compose up. 
 
@@ -81,6 +84,14 @@ Het deployment wordt momenteel lokaal aangeboden via de `.localhost`-domeinen en
 
 ## Funnel
 
+commands:
+``` 
+    tailscale funnel --bg --https=443   http://127.0.0.1:8080   # general
+    tailscale funnel --bg --https=8443  http://127.0.0.1:8082   # borg
+    tailscale funnel --bg --https=10000 http://127.0.0.1:8083   # pokedex
+
+    tailscale funnel status
+```
 Guide:
 https://tailscale.com/docs/features/tailscale-funnel 
 
@@ -96,3 +107,25 @@ Hoe? Elke URL Veranderen van Localhost.<service> naar
 We zeggen "website moet gelijk zijn aan *.ts.net && moet eindigen met de prefix "..."
 
 !!!!!!! 
+
+## belangrijke notities over funnel
+
+links:
+Jellyfin:   https://berre-laptop.taila58ede.ts.net/jellyfin/
+Portfolio:  https://berre-laptop.taila58ede.ts.net/portfolio/
+Uitleg:     https://berre-laptop.taila58ede.ts.net/uitleg/
+Borg UI:    https://berre-laptop.taila58ede.ts.net:8443/
+Pokédex:    https://berre-laptop.taila58ede.ts.net/pokedex/
+
+Apps die onder een URL-pad zoals /pokedex/ worden aangeboden, moeten dat basispad kennen om browserroutes en relatieve verwijzingen naar bestanden goed op te bouwen. De reverse proxy moet hetzelfde pad routerneren en soms verwijderen voordat het verzoek de container bereikt. Als app en proxy niet overeenkomen, kunnen bestanden of routes op het verkeerde pad worden opgevraagd en 404 geven. 
+* Niet elke service heeft daarvoor een eigen base-URL-instelling nodig.
+
+Borg-UI heeft zelf geen base-url dus daar lopen we op een probleem. Borg verwacht zijn files via op root hoogte "/". Om dit op te lossen hebben we Borg op een aparte funnel geplaatst onder poort 8443 (kan ook poort 10000 zijn, 443, de derde tailscale poort gebruiken we al :) )
+
+Een voordeel door dit te doen is dat we degelijk onze service kunnen bereiken zonder de nood aan een base-url maar nadelig is wel dat borg nu niet mooi een /... prefix krijgt om bezocht te worden maar alleen de poort.
+
+### Waarom een base URL?
+
+Met een base URL bedoelen we hier het pad waaronder een app publiek bereikbaar is, bijvoorbeeld `/pokedex/`. De frontend gebruikt dat basispad om browserroutes en relatieve links naar bestanden op te bouwen. Traefik routeert verzoeken op dat pad; de reverse proxy kan het prefix daarna eventueel verwijderen voordat het verzoek de container bereikt. Zonder overeenkomende base URL en proxyroute kunnen bestanden of app-routes op de verkeerde plek worden opgevraagd en een 404 geven. Absolute paden zoals `/api/...` vallen niet automatisch onder de base URL en hebben een eigen proxyroute nodig.
+
+De Pokedex gebruikt `/pokedex/` als Angular-basepad. Alleen een Traefik `PathPrefix` instellen is niet genoeg: de frontend en interne Nginx-configuratie moeten dat pad ook goed afhandelen.
