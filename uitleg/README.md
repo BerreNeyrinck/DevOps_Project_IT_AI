@@ -10,7 +10,7 @@ Traefik is de reverse proxy techniek die we in de theorie/Labo's gezien hebben d
 ### technische opmerkingen
 Traefik is de dienst die de poorten 80(http), 443(https) en 8080(tailscale funnel) van de host vrijgeeft. Alle andere webdiensten worden door Traefik ontdekt via Docker-labels. HTTP-verkeer op poort 80 wordt doorgestuurd naar het HTTPS-entrypoint op poort 443.
 
-Het dashboard is niet bereikbaar. De gebruikersgegevens staan in het bestand `traefik/userfile`; het bestand wordt read-only in de Traefik-container gemount. Het TLS-entrypoint gebruikt een self-signed-certificate/let's Encrypt setup.
+Het dashboard is niet bereikbaar. De gebruikersgegevens staan in het bestand `traefik/userfile`; het bestand wordt read-only in de Traefik-container gemount. Het TLS-entrypoint gebruikt een self-signed-certificate setup.
 
 ## Jellyfin
 ### algemeen doel
@@ -33,12 +33,14 @@ Ik ben een hele grote pokemonfan! Ik ben de laatste tijd redelijk wat bezig met 
 De Pokedex bestaat uit drie containers:
 
 - MongoDB 9 bewaart de Pokémon-documenten in het named volume `mongodb-data`.
-- Express 5 en Mongoose 9 vormen de API op poort 3000.
-- Angular 18 wordt tijdens de build gecompileerd tot statische bestanden en vervolgens door Nginx op poort 80 geserveerd.
+- Express 5.3 en Mongoose 9.11.4 vormen de API.
+- Angular 18 wordt tijdens de build gecompileerd tot statische bestanden en vervolgens door Nginx geserveerd.
+
+Beide dockerfiles in deze service hebben nog een EXPORE <"portnummer"> staan. Deze heb ik laten staan maar zijn niet belangrijk.
 
 De Angular-app gebruikt het relatieve API-pad `/api/pokemon`. De Nginx-configuratie stuurt `/api/` door naar `http://api:3000`; de API hoeft daardoor geen publiek poortmapping te hebben. Angular-routes die niet overeenkomen met een bestand worden via `try_files` teruggestuurd naar `index.html`.
 
-De frontend-Dockerfile is een **multi-stage build**!!: Node wordt gebruikt om de orignele build te doen (typescript bestanden om te zetten naar HTML). Daarna gebruiken we een Nginx service om de HTML pagina(s) uit de `/dist` folder te halen en de HTML te tonen aan de gebruiker.
+De frontend-Dockerfile is een **multi-stage build**: Node20 wordt gebruikt om de orignele build te doen (typescript bestanden om te zetten naar HTML). Daarna gebruiken we een Nginx service om de HTML pagina(s) uit de `/dist` folder te halen en de HTML te tonen aan de gebruiker.
 
 MongoDB is alleen toegankelijk via `127.0.0.1:37017` op de host en vertaalt naar poort 27017 in de container. De API gebruikt in Docker het interne adres `mongodb://mongodb:27017/pokemon` via `MONGO_URL`. De API start pas na MongoDB dankzij `depends_on`.
 (poort 37017 wordt gebruikt omdat er problemen waren met de orignele poort te gebruiken. De snelste omweg om dit probleem te verhelpen was de poort te veranderen.)
@@ -51,7 +53,7 @@ Zelf een website hebben waar je op een meer unieke manier achievements/milestone
 ### technische opmerkingen
 Het portfolio is een zelfstandige HTML/CSS/JavaScript-pagina in `portfolio/index.html`. De officiële Nginx 1.31.8-image serveert deze map rechtstreeks via een bind mount op `/usr/share/nginx/html`.
 
-De pagina is bereikbaar via `portfolio.localhost` achter Traefik's HTTPS-entrypoint en Basic Auth-middleware. Er zijn geen applicatiecontainers of databases nodig voor deze dienst.
+De pagina is bereikbaar via het funnel domein `/portfolio` achter een Basic Auth-middleware. Er zijn geen applicatiecontainers of databases nodig voor deze dienst.
 
 ## Borg UI
 ### algemeen doel
@@ -61,7 +63,9 @@ Borg is de backup-service die ik gebruikt voor dit project. Momenteel houdt het 
 ### technische opmerkingen
 Borg UI wordt gestart met `ainullcode/borg-ui:latest` en maakt gebruik van named volumes voor de Borg-data en cache. Het Brussels tijdzonepad `Europe/Brussels` en de gebruikersgroepen `PUID=1000` en `PGID=1000` worden meegegeven aan de container.
 
-De volledige projectmap wordt gemount op `/local/project` en `borg-repos/` op `/local/repos`, zodat Borg configuratie en back-ups van het project kan beheren. De interface draait intern op poort 8081 en is bereikbaar via `borg.localhost` met HTTPS en Basic Auth.
+De volledige projectmap wordt gemount op `/borg-repos`.
+De interface draait op de tailscale funnel achter poort 8443 via `:8443` met HTTPS en Basic Auth.
+*de URL waar je naar kan surfen wordt onderaan dit document aangehaald*
 
 # Deployment
 Het volledige systeem wordt vanuit de hoofdmap van het project met Docker Compose gestart:
@@ -73,10 +77,9 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Elke service krijgt een netwerk socket die hij gebruikt 
+Elke service krijgt een netwerk socket gebaseerd op de URL die we krijgen van tailscale funnel. Hiernaast werken we ook met "pathprefix" zodat we de meeste services mooi kunnen aanroepen via "tailscale URL / service-naam"
 
 ## Van lokale deployment naar tailscale:
-
 ## Funnel
 
 commands:
@@ -88,18 +91,16 @@ commands:
 Guide:
 https://tailscale.com/docs/features/tailscale-funnel 
 
-Hoe? Elke URL Veranderen van Localhost.<service> naar 
-`- traefik.http.routers.jellyfin-funnel.rule=Host(<machine>.<tailnet>.ts.net) && PathPrefix(/jellyfin)`
-
+Eerste setup van tailscale funnel
 
 1. Funnel enabelen op het tailnet
-2. IP zoeken dat ons gegeven wordt via de funnel
-3. IP instellen in dockerhub
-4. 
+2. URL zoeken dat ons gegeven wordt via de funnel
+3. URL van elke service veranderen van localhost naar de tailscale URL
+   1. mogelijke stripping doen van het pad om ervoor te zorgen dat er geen conflict
+      ontstaat bij het ophalen van de data van de services.
 
 We zeggen "website moet gelijk zijn aan *.ts.net && moet eindigen met de prefix "..."
 
-!!!!!!! 
 
 ## belangrijke notities over funnel
 

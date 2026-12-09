@@ -11,27 +11,19 @@ services:
       - --entrypoints.websecure.http.tls=true
       - --entrypoints.funnel.address=:8080
       - --entrypoints.funnel-borg.address=:8082
-      - --api.dashboard=true
     ports:
       - "80:80"
       - "443:443"
       - "127.0.0.1:8080:8080"
       - "127.0.0.1:8082:8082"
-      - "127.0.0.1:8083:8083"
 
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./traefik/userfile:/userfile:ro
     labels:
       - traefik.enable=true
-      # Local Dashboard
-      - traefik.http.routers.dashboard-local.rule=Host(`traefik.localhost`)
-      - traefik.http.routers.dashboard-local.entrypoints=websecure
-      - traefik.http.routers.dashboard-local.service=api@internal
-      - traefik.http.routers.dashboard-local.middlewares=my-auth@docker
       # Auth middleware definition
       - traefik.http.middlewares.my-auth.basicauth.usersfile=/userfile
-      # - traefik.http.routers.mijnsite.rule=Host(`berre-laptop.taila58ede.ts.net`)
 
   # Homecasting theater
   jellyfin:
@@ -43,17 +35,13 @@ services:
     labels:
       - traefik.enable=true
       - traefik.http.services.jellyfin.loadbalancer.server.port=8096
-      # Local access
-      - traefik.http.routers.jellyfin-local.rule=Host(`jellyfin.localhost`)
-      - traefik.http.routers.jellyfin-local.entrypoints=websecure
-      - traefik.http.routers.jellyfin-local.middlewares=my-auth@docker
       # Funnel access
       - traefik.http.routers.jellyfin-funnel.rule=Host(`berre-laptop.taila58ede.ts.net`) && PathPrefix(`/jellyfin`)
       - traefik.http.routers.jellyfin-funnel.entrypoints=funnel
       - traefik.http.routers.jellyfin-funnel.middlewares=my-auth@docker
       - traefik.http.routers.jellyfin-funnel.service=jellyfin
 
-  # MongoDB (Internal only, bound to 127.0.0.1 for Compass)
+  # MongoDB (Internal only)
   mongodb:
     image: mongo:9
     container_name: mongodb
@@ -97,10 +85,6 @@ services:
     labels:
       - traefik.enable=true
       - traefik.http.services.portfolio.loadbalancer.server.port=80
-      # Local access
-      # - traefik.http.routers.portfolio-local.rule=Host(`portfolio.localhost`)
-      # - traefik.http.routers.portfolio-local.entrypoints=websecure
-      # - traefik.http.routers.portfolio-local.middlewares=my-auth@docker
       # Funnel access (no basicauth so recruiters can view it)
       - traefik.http.routers.portfolio-funnel.rule=Host(`berre-laptop.taila58ede.ts.net`) && PathPrefix(`/portfolio`)
       - traefik.http.routers.portfolio-funnel.entrypoints=funnel
@@ -139,10 +123,6 @@ services:
     labels:
       - traefik.enable=true
       - traefik.http.services.uitleg.loadbalancer.server.port=80
-      # Local access
-      - traefik.http.routers.uitleg-local.rule=Host(`uitleg.localhost`)
-      - traefik.http.routers.uitleg-local.entrypoints=websecure
-      - traefik.http.routers.uitleg-local.middlewares=my-auth@docker
       # Funnel access
       - traefik.http.routers.uitleg-funnel.rule=Host(`berre-laptop.taila58ede.ts.net`) && PathPrefix(`/uitleg`)
       - traefik.http.routers.uitleg-funnel.entrypoints=funnel
