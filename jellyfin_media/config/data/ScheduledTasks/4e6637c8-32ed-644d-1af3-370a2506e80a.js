@@ -1,0 +1,1 @@
+{"StartTimeUtc":"2026-12-09T13:46:30.1145825Z","EndTimeUtc":"2026-12-09T13:46:31.7874304Z","Status":"Completed","Name":"Extract Chapter Images","Key":"RefreshChapterImages","Id":"4e6637c832ed644d1af3370a2506e80a"}

@@ -11,7 +11,6 @@ services:
       - --entrypoints.websecure.http.tls=true
       - --entrypoints.funnel.address=:8080
       - --entrypoints.funnel-borg.address=:8082
-      - --entrypoints.funnel-pokedex.address=:8083
       - --api.dashboard=true
     ports:
       - "80:80"

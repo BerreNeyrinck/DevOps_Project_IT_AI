@@ -1420,3 +1420,4 @@ PRAGMA temp_store=2;
 [2026-12-07 14:23:57.744 +00:00] [INF] [7] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Clean Transcode Directory" Completed after 0 minute(s) and 0 seconds
 [2026-12-07 14:23:58.737 +00:00] [INF] [16] Emby.Server.Implementations.ScheduledTasks.TaskManager: "Update Plugins" Completed after 0 minute(s) and 0 seconds
 [2026-12-07 14:24:58.979 +00:00] [INF] [22] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.
+[2026-12-07 22:31:48.538 +00:00] [INF] [23] Emby.Server.Implementations.IO.LibraryMonitor: "log" ("/media/movies/config/log") will be refreshed.

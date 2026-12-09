@@ -8,9 +8,9 @@ Naast gebruikt te worden als reverse-proxy en basic-auth baseline is Traefik ook
 Traefik is de reverse proxy techniek die we in de theorie/Labo's gezien hebben dus het is redelijk rechtoe rechtaan dat dit ook de eerste/beste keuze is voor deze principes toe te passen in mijn project.
 
 ### technische opmerkingen
-Traefik is de enige dienst die poorten 80 en 443 van de host openzet. Alle andere webdiensten worden door Traefik ontdekt via Docker-labels. HTTP-verkeer op poort 80 wordt doorgestuurd naar het HTTPS-entrypoint op poort 443.
+Traefik is de dienst die de poorten 80(http), 443(https) en 8080(tailscale funnel) van de host vrijgeeft. Alle andere webdiensten worden door Traefik ontdekt via Docker-labels. HTTP-verkeer op poort 80 wordt doorgestuurd naar het HTTPS-entrypoint op poort 443.
 
-Het dashboard is bereikbaar via `traefik.localhost` en vereist toegang via de Basic Auth-middleware `my-auth`. De gebruikersgegevens staan in het bestand `traefik/userfile`; het bestand wordt alleen-lezen in de Traefik-container gemount. Het TLS-entrypoint gebruikt een eigen gecertificeerd lokaal setup, waarbij het certificaat en de sleutel in `certs/` worden opgeslagen.
+Het dashboard is niet bereikbaar. De gebruikersgegevens staan in het bestand `traefik/userfile`; het bestand wordt read-only in de Traefik-container gemount. Het TLS-entrypoint gebruikt een self-signed-certificate/let's Encrypt setup.
 
 ## Jellyfin
 ### algemeen doel
@@ -19,15 +19,15 @@ Jellyfin is een "home-theater" site met zijn eigen vorm van authenticatie. het l
 Ik wil al een heel tijdje een eigen home-theater om films en series op te bewaren en te delen met vriendin. Door deze service op te zetten zouden mijn vriendengroep en ik al onze favoriete films/series verzamelen en op een gecentraliseerde plek hebben staan die wat ge-ordened en handig te navigeren is ten opzichte van een folder met 100+ .mp4 files in zonder goede benaming. 
 
 ### technische opmerkingen
-Jellyfin gebruikt de versie `12.4` en draait als root om voldoende rechten te hebben voor toegang tot bestanden en configuratie. De mediabestanden uit `jellyfin_media/` worden als `/media/movies` gemount en zijn in de container alleen-lezen. We kunnen op de service zelf ook meerdere folders declareren (vb. `/media/series`) om te sorteren.
+Jellyfin gebruikt de versie `12.4` en draait als root om voldoende rechten te hebben voor toegang tot bestanden en configuratie. De mediabestanden uit `jellyfin_media/` worden als `/media/movies` gemount en zijn in de container read-only. We kunnen op de service zelf ook meerdere folders declareren (vb. `/media/series`) om te sorteren als gewild.
 
-De persistente configuratie, database en metadata staan in `jellyfin_media/config`, gemount op `/config`. De Jellyfin-webpoort `8096` wordt niet rechtstreeks gepubliceerd, maar intern via Traefik aangeboden onder `jellyfin.localhost`. Het domein gebruikt HTTPS en dezelfde Basic Auth-middleware als de andere beveiligde diensten.
+De persistente configuratie, database en metadata staan in `jellyfin_media/config`, gemount op `/config`. Het domein gebruikt HTTPS en dezelfde Basic Auth-middleware als de andere beveiligde diensten.
 
 ## Pokedex
 ### algemeen doel
 Pokedex is een single-page-application angular website die verbonden is met een MongoDB Database. Origineel gemaakt in 2024 voor het vak web frameworks, deze website is ge-refurbished om wat meer up-to-date descripties te hebben en wat handiger te navigeren zijn.
 ### motivatie
-Ik ben een hele grote pokemonfan! Ik ben de laatste tijd redelijk wat bezig met pokemon waar ik meestal wat meer info nodig heb over bepaalde pokemon (statistieken, zwakheden, types, etc..) waar deze website nu zeer handig voor is! De website had origineel een standaard .JSON file om alle pokemondata op te slagen maar ik heb dit veranderd naar MongoDB Om het makkelijker te maken om nieuwe pokemon generaties toe te voegen in de toekomst! (momenteel bevat dit enkel nog de originele 151) 
+Ik ben een hele grote pokemonfan! Ik ben de laatste tijd redelijk wat bezig met pokemon waar ik meestal wat meer info nodig heb over bepaalde pokemon (statistieken, zwakheden, types, etc..) waar deze website nu zeer handig voor is! De website had origineel een standaard .JSON file om alle pokemondata op te slagen maar ik heb dit veranderd naar MongoDB om het makkelijker te maken om nieuwe pokemon generaties toe te voegen in de toekomst! (momenteel bevat dit enkel nog de originele 151 pokemon van de Kanto region) 
 
 ### technische opmerkingen
 De Pokedex bestaat uit drie containers:
@@ -67,20 +67,15 @@ De volledige projectmap wordt gemount op `/local/project` en `borg-repos/` op `/
 Het volledige systeem wordt vanuit de hoofdmap van het project met Docker Compose gestart:
 
 ```powershell
-tailscale funnel -bg 8080 (poort van traefik!)
+tailscale funnel -bg 8080 #(poort van traefik!)
+tailscale funnel --bg --https=8443  http://127.0.0.1:8082 #(poort van Borg)
 docker compose up -d --build
 docker compose ps
 ```
 
-## Van lokaale deployment naar tailscale:
+Elke service krijgt een netwerk socket die hij gebruikt 
 
-De dependencies worden automatisch gebouwd bij compose up. 
-
-Traefik detecteert draaiende containers via de Docker socket en maakt de routers op basis van de labels in `docker-compose.yml`. Het systeem verwacht de lokale hostnamen `traefik.localhost`, `jellyfin.localhost`, `pokedex.localhost`, `portfolio.localhost`, `borg.localhost` en `uitleg.localhost`. De HTTP-poort 80 wordt doorverwezen naar HTTPS op poort 443. De lokale TLS-certificaten staan in `certs/`; voor een productieomgeving moeten deze worden vervangen door geldige certificaten.
-
-Alle compose-services draaien in het Compose-netwerk. De Pokedex-API gebruikt de Docker-servicenaam `mongodb` als databasehost, terwijl MongoDB zelf alleen gebonden is aan de lokale hostinterface. De Angular-container stuurt API-verzoeken intern door naar de Express-container. Persistentie wordt geregeld via het named volume `mongodb-data`, de Borg-volumes `borg_data` en `borg_cache`, en bind mounts voor Jellyfin-configuratie, mediabestanden en projectdata.
-
-Het deployment wordt momenteel lokaal aangeboden via de `.localhost`-domeinen en Traefik; er is geen VPS, externe reverse-proxy of CI/CD-deployment in de bestaande configuratie opgenomen.
+## Van lokale deployment naar tailscale:
 
 ## Funnel
 
@@ -88,8 +83,6 @@ commands:
 ``` 
     tailscale funnel --bg --https=443   http://127.0.0.1:8080   # general
     tailscale funnel --bg --https=8443  http://127.0.0.1:8082   # borg
-    tailscale funnel --bg --https=10000 http://127.0.0.1:8083   # pokedex
-
     tailscale funnel status
 ```
 Guide:
@@ -117,15 +110,28 @@ Uitleg:     https://berre-laptop.taila58ede.ts.net/uitleg/
 Borg UI:    https://berre-laptop.taila58ede.ts.net:8443/
 Pokédex:    https://berre-laptop.taila58ede.ts.net/pokedex/
 
-Apps die onder een URL-pad zoals /pokedex/ worden aangeboden, moeten dat basispad kennen om browserroutes en relatieve verwijzingen naar bestanden goed op te bouwen. De reverse proxy moet hetzelfde pad routerneren en soms verwijderen voordat het verzoek de container bereikt. Als app en proxy niet overeenkomen, kunnen bestanden of routes op het verkeerde pad worden opgevraagd en 404 geven. 
-* Niet elke service heeft daarvoor een eigen base-URL-instelling nodig.
+Apps die onder een URL-pad zoals /pokedex/ worden aangeboden, moeten dat basispad kennen om browserroutes en relatieve verwijzingen naar bestanden goed op te bouwen. De reverse proxy moet hetzelfde pad routerneren en soms de prefix verwijderen voordat het verzoek de container bereikt. Als app en proxy niet overeenkomen, kunnen bestanden of routes op het verkeerde pad worden opgevraagd en 404 geven. 
 
-Borg-UI heeft zelf geen base-url dus daar lopen we op een probleem. Borg verwacht zijn files via op root hoogte "/". Om dit op te lossen hebben we Borg op een aparte funnel geplaatst onder poort 8443 (kan ook poort 10000 zijn, 443, de derde tailscale poort gebruiken we al :) )
+Borg-UI heeft zelf geen base-url dus daar lopen we op een probleem. Borg verwacht zijn files via root op hoogte "/". Om dit op te lossen hebben we Borg op een aparte funnel geplaatst onder poort 8443 (kan ook poort 10000 zijn. 443, de derde tailscale poort gebruiken we al)
 
-Een voordeel door dit te doen is dat we degelijk onze service kunnen bereiken zonder de nood aan een base-url maar nadelig is wel dat borg nu niet mooi een /... prefix krijgt om bezocht te worden maar alleen de poort.
+Een voordeel om dit te doen is dat we degelijk onze service kunnen bereiken zonder de nood aan een base-url maar nadelig is wel dat borg nu niet mooi een /... prefix krijgt om bezocht te worden maar alleen de poort.
 
-### Waarom een base URL?
+# Belangrijke notitie bij het reviewen van de git push history
 
-Met een base URL bedoelen we hier het pad waaronder een app publiek bereikbaar is, bijvoorbeeld `/pokedex/`. De frontend gebruikt dat basispad om browserroutes en relatieve links naar bestanden op te bouwen. Traefik routeert verzoeken op dat pad; de reverse proxy kan het prefix daarna eventueel verwijderen voordat het verzoek de container bereikt. Zonder overeenkomende base URL en proxyroute kunnen bestanden of app-routes op de verkeerde plek worden opgevraagd en een 404 geven. Absolute paden zoals `/api/...` vallen niet automatisch onder de base URL en hebben een eigen proxyroute nodig.
+*Er was eens een jongen genaamd Berre die niet kon nalezen wat hij typten
+en in plaats van /traefik/userfile in de .gitignore te steken stak hij
+/traefik/user**s**file in de ignore!*
 
-De Pokedex gebruikt `/pokedex/` als Angular-basepad. Alleen een Traefik `PathPrefix` instellen is niet genoeg: de frontend en interne Nginx-configuratie moeten dat pad ook goed afhandelen.
+*Dit verhaal eindigt met Berre die een file met het plaintext en hashed wachtwoord
+van de repo online zwiert zonder het te weten! :)*
+
+Hier heb ik 2 oplossingen voor gevonden:
+1. Een nieuwe repo aanmaken
+2. git filter-repo die de history van commits kan herschrijven.
+
+Ik heb gekozen om de eerste optie te doen aangezien ik liefst wachtwoorden die op GIThub staan onmiddelijk als compromised zie en het niet wil wagen.
+Hierdoor is mijn commit history zeer klein. Om toch bewijst te geven dat er degelijk
+gewerkt is aan deze repo in stappen vindt u hieronder de originele push history.
+
+![alt text](history.png)
+
