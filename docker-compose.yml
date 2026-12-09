@@ -113,8 +113,6 @@ services:
       - traefik.http.routers.borg-funnel.middlewares=my-auth@docker
       - traefik.http.routers.borg-funnel.service=borg
 
-
-
   # Uitleg over elke service (Public on Funnel)
   uitleg:
     image: nginx:1.31.8
